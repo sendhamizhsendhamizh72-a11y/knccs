@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sendhamizh's Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #007bff; /* Blue background */
+      color: #333;
+    }
+    .sidebar {
+      height: 100%;
+      width: 220px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #222;
+      padding-top: 30px;
+    }
+    .sidebar h2 {
+      color: #fff;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .sidebar a {
+      display: block;
+      color: #ddd;
+      padding: 12px;
+      text-decoration: none;
+      text-align: center;
+    }
+    .sidebar a:hover {
+      background: #444;
+      color: #fff;
+    }
+    .content {
+      margin-left: 220px;
+      padding: 30px;
+    }
+    section {
+      padding: 40px 20px;
+      margin-bottom: 40px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #d81b60;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .profile {
+      text-align: center;
+    }
+    .profile img {
+      width: 140px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .skills, .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: #ffd9a0;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 12px;
+      background: #d81b60;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #880e4f;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: #fff;
+      margin-left: 220px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>My Portfolio</h2>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- About Section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="profile">
+        <img src="https://via.placeholder.com/140" alt="Profile">
+        <p>Hi, I'm <b>Sendhamizh</b>, a passionate Computer Science student who enjoys learning, coding, and building creative digital solutions.</p>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2>Education</h2>
+      <p><b>B.Sc Computer Science</b> - C. Kandaswami Naidu College for Women (2nd Year, 2022 - Present)</p>
+      <p><b>High School</b> - Government Girls Higher Secondary School (2020 - 2022)</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="card">HTML & CSS</div>
+        <div class="card">JavaScript</div>
+        <div class="card">Python</div>
+        <div class="card">Java</div>
+        <div class="card">SQL</div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="card">
+          <h3>Student Portal</h3>
+          <p>A web-based student information system to manage records and profiles.</p>
+        </div>
+        <div class="card">
+          <h3>Weather App</h3>
+          <p>Displays real-time weather using a public API.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" value="Sendhamizh" readonly>
+        <input type="email" value="sendhamizh72@gmail.com" readonly>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <p style="text-align:center; margin-top:15px;">
+        📧 You can also reach me at: 
+        <a href="mailto:sendhamizh72@gmail.com">sendhamizh72@gmail.com</a>
+      </p>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Sendhamizh | Student Portfolio</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('.sidebar a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        window.scrollTo({
+          top: target.offsetTop - 20,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Contact form action
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      alert("Your message has been sent!");
+    });
+  </script>
+
+</body>
+</html>
